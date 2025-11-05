@@ -14,6 +14,8 @@ export const authMiddleware = async (req, res, next) => {
     const id = payload.id;
     user = await UserModel.findById(id);
 
+    console.log("Authenticated user:", user);
+
     if (!user) {
       return res.status(403).send({ message: "Session user not found!" });
     }
@@ -21,6 +23,6 @@ export const authMiddleware = async (req, res, next) => {
     console.log(error);
     return res.status(401).send({ message: "Unsuccess", body: JSON.stringify(error, null, 2) });
   }
-  req.user = user;
+  req.user = user; 
   next();
 };

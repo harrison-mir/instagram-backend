@@ -53,7 +53,7 @@ router.post("/", authMiddleware, async (req, res) => {
   if (!imageUrl) {
     return res.status(400).send({ message: "imageUrl required!" });
   }
-  const post = await PostModel.create({ _id: nanoid(), description, imageUrl, createdBy: req.req.user._id });
+  const post = await PostModel.create({ _id: nanoid(), description, imageUrl, createdBy: req.user._id });
   return res.send({ message: "Post created successfully", body: post });
 });
 
